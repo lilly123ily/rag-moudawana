@@ -1,6 +1,6 @@
 import re
 
-chapter_pattern = re.compile(r'^(CHAPITRE\s+.+|SECTION\s+.+)', re.IGNORECASE)
+chapter_pattern = re.compile(r'^(CHAPITRE\s+.+|SECTION\s+.+|TITRE\s+.+|LIVRE\s+.+|CODE\s+.+|ORGANISATION\s+.+)', re.IGNORECASE)
 article_pattern = re.compile(r'^(Article\s+\w+)', re.IGNORECASE)
 
 def chunk_by_article(pages):
