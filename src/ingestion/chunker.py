@@ -1,16 +1,46 @@
 import re
 
+STRUCTURAL = re.compile(r'^(LIVRE|TITRE|CHAPITRE|SECTION|Article)\b')
 livre_pattern = re.compile(r'^(LIVRE\s+.+)')
 titre_pattern = re.compile(r'^(TITRE\s+.+)')
 chapter_pattern = re.compile(r'^(CHAPITRE\s+.+)')
 section_pattern = re.compile(r'^(SECTION\s+.+)')
 article_pattern = re.compile(r'^Article\b.*')
+all_caps_line = re.compile(r'^[A-ZÀÂÇÉÈÊËÎÏÔÙÛÜŸŒÆ\s\(\)\'\-\/\,\.]+$')
 STOP_SIGNAL = re.compile(r'^CODE DE PROCEDURE CIVILE', re.IGNORECASE)
 
+
+def merge_split_headers(pages):
+    for page in pages:
+        lines = page["text"].splitlines()
+        merged = []
+        i = 0
+        while i < len(lines):
+            line = lines[i].strip()
+            if STRUCTURAL.match(line) and not article_pattern.match(line):
+                while i + 1 < len(lines):
+                    next_line = lines[i + 1].strip()
+                    if (
+                        next_line
+                        and all_caps_line.match(next_line)
+                        and not STRUCTURAL.match(next_line)
+                    ):
+                        line = line + " " + next_line
+                        i += 1
+                    else:
+                        break
+            merged.append(line)
+            i += 1
+        page["text"] = "\n".join(merged)
+    return pages
+
+
 def chunk_by_article(pages):
+    # Run merge first to ensure headers are clean before chunking
+    pages = merge_split_headers(pages)
+
     chunks = []
     chunk_id = 0
-    last_header = None
 
     current_livre = None
     current_titre = None
@@ -42,32 +72,18 @@ def chunk_by_article(pages):
                 current_titre = None
                 current_chapter = None
                 current_section = None
-                last_header = "livre"
 
             elif titre_pattern.match(line):
                 current_titre = line
                 current_chapter = None
                 current_section = None
-                last_header = "titre"
 
             elif chapter_pattern.match(line):
                 current_chapter = line
                 current_section = None
-                last_header = "chapter"
 
             elif section_pattern.match(line):
                 current_section = line
-                last_header = "section"
-
-            elif line.isupper() and last_header and not article_pattern.match(line):
-                if last_header == "livre":
-                    current_livre += " " + line
-                elif last_header == "titre":
-                    current_titre += " " + line
-                elif last_header == "chapter":
-                    current_chapter += " " + line
-                elif last_header == "section":
-                    current_section += " " + line
 
             elif article_pattern.match(line):
                 if current_article and current_text:
@@ -90,7 +106,6 @@ def chunk_by_article(pages):
                 article_titre = current_titre
                 article_chapter = current_chapter
                 article_section = current_section
-                last_header = None
 
             else:
                 if current_article:

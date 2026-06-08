@@ -44,29 +44,6 @@ def clean_pages(pages):
 
 
 
-def merge_split_headers(pages):
-    header_start = re.compile(r'^(LIVRE|TITRE|CHAPITRE|SECTION)\s+.+')
-    new_header = re.compile(r'^(LIVRE|TITRE|CHAPITRE|SECTION)\s+')
-    all_caps_line = re.compile(r'^[A-ZÀÂÇÉÈÊËÎÏÔÙÛÜŸŒÆ\s\(\)\'\-\/\,\.]+$')
-    
-    for page in pages:
-        lines = page["text"].splitlines()
-        merged = []
-        i = 0
-        while i < len(lines):
-            line = lines[i].strip()
-            if header_start.match(line):
-                while i + 1 < len(lines):
-                    next_line = lines[i + 1].strip()
-                    if all_caps_line.match(next_line) and not new_header.match(next_line):
-                        line = line + " " + next_line
-                        i += 1
-                    else:
-                        break
-            merged.append(line)
-            i += 1
-        page["text"] = "\n".join(merged)
-    
-    return pages
+
 
 
