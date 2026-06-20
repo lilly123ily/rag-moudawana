@@ -1,3 +1,9 @@
+# Data files and generated artifacts - note source code
+data/raw/chunks.json
+data/raw/chunks_inspection.xlsx
+data/processed/
+
+
 # Secrets / credentials - never commit
 token.txt
 *.token
