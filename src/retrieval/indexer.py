@@ -2,9 +2,10 @@ import json
 import os
 from embedder import embed_batch
 import chromadb
+import pandas as pd
 
-DATA_PATH = "data/raw/chunks.json"
-CHROMA_PATH = "data/processed/chroma"
+DATA_PATH = "C:/Users/HP/Desktop/RAG/rag-moudawana/data/raw/chunks.json"
+CHROMA_PATH = "C:/Users/HP/Desktop/RAG/rag-moudawana/data/processed/chroma"
 
 def load_chunks(path: str) -> list[dict]:
     with open(path, "r", encoding="utf-8") as f:
@@ -12,10 +13,10 @@ def load_chunks(path: str) -> list[dict]:
 
 def build_document(chunk: dict) -> str:
     parts = [
-        str(chunk.get("livre") or ""),
-        str(chunk.get("titre") or ""),
-        str(chunk.get("chapter") or ""),
-        str(chunk.get("section") or ""),
+        #str(chunk.get("livre") or ""),
+        #str(chunk.get("titre") or ""),
+        #str(chunk.get("chapter") or ""),
+        #str(chunk.get("section") or ""),
         str(chunk.get("article") or ""),
         str(chunk.get("text") or ""),
     ]

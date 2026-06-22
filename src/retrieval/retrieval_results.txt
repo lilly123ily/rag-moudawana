@@ -1,0 +1,17 @@
+RETRIEVAL Ranking Results
+Question: "Quelles sont les conditions du marriage ?"
+
+=== BEFORE (headers included in embedded text) ===
+1. Article 50 (distance=3.7641) — about marriage validity and effects
+2. Article 51 (distance=3.9034) — about spousal rights and duties
+3. Article 13 (distance=4.0858) — actual conditions for marriage (best match ranked last)
+
+=== AFTER (headers excluded from embedded text, article + text only) ===
+1. Article 13 (distance=5.1687) — actual conditions for marriage (now ranked first)
+2. Article 27 (distance=5.3211) — about Sadaq/dowry fixing 
+3. Article 49 (distance=5.5074) — about property arrangements 
+=== CONCLUSION ===
+Removing repeated structural headers (Livre/Titre/Chapitre/Section) from the
+embedded text moved the single best-matching article from 3rd to 1st place.
+Positions 2-3 are not the next most relevant ones. Header noise dilution is fixed,
+but did not fully solve retrieval ranking quality overall. Distance values shifted higher but different text was embedded 
