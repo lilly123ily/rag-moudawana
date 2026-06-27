@@ -1,0 +1,45 @@
+GENERATION TEST: Context vs. No Context 
+Question: "Quel parent garde les enfants après le divorce?"
+
+=== WITH RETRIEVED CONTEXT (top 5 articles from Chroma) ===
+Après le divorce, la garde des enfants revient d'abord à la mère, puis au
+père, puis à la grand-mère maternelle.
+Plus précisément, d'après l'article 171 :
+1. la mère a la priorité ;
+2. le père vient ensuite ;
+3. la grand-mère maternelle ensuite.
+Et selon l'article 166, si l'enfant a 15 ans révolus, il peut choisir entre
+son père et sa mère pour la garde, sous réserve de son intérêt.
+
+=== WITHOUT CONTEXT (same question, no retrieval) ===
+Après un divorce, la garde des enfants peut être attribuée à l'un des deux
+parents, ou être partagée entre les deux, selon la décision du juge et
+l'intérêt de l'enfant. Si vous avez un contexte précis, je peux vous dire
+quel parent les garde dans ce cas.
+
+=== CONCLUSION ===
+With retrieved Moudawana context, the model gives a legally
+grounded answer citing exact article numbers (Article 171 for custody
+priority order, Article 166 for the child's right to choose at age 15).
+Without context, the model gives a vague, generic answer with no legal
+specificity and explicitly asks for more context.
+
+This confirms the RAG pipeline's retrieval step provides genuine value —
+the cited answer comes from the Moudawana articles,
+not from the LLM's own general training knowledge.
+
+
+
+=== RETRIEVED ARTICLES (top 5, fed to the model) ===
+1. Article 164 (distance=4.998) - General custody rule while married
+2. Article 198 (distance=5.520) - Father's financial maintenance obligations [not relevant]
+3. Article 244 (distance=5.657) - Guardian for incapacitated persons [not relevant]
+4. Article 171 (distance=5.687) - Custody priority order after divorce [BEST MATCH]
+5. Article 166 (distance=5.697) - Child's right to choose at age 15
+
+=== OBSERVATION ===
+The model correctly synthesized only the relevant articles (171, 166)
+into its answer, despite receiving 2 unrelated articles (198, 244) in
+the same context. This suggests the LLM performs its own relevance
+filtering on top of retrieval - it doesn't blindly use everything it's
+given, which helps compensate for imperfect ranking in the retrieval step.
