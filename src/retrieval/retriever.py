@@ -1,8 +1,10 @@
 import chromadb
 from embedder import embed_text 
 
-CHROMA_PATH = "C:/Users/HP/Desktop/RAG/rag-moudawana/data/processed/chroma"
-COLLECTION_NAME = "moudawana"
+import sys 
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from config import CHROMA_PATH, COLLECTION_NAME
 
 def get_collection(chroma_path: str = CHROMA_PATH, collection_name: str = COLLECTION_NAME) :
     client = chromadb.PersistentClient(path=chroma_path)
@@ -34,7 +36,7 @@ if __name__ == "__main__":
     collection = get_collection()
 
     question = "Quelles sont les conditions du marriage ?"
-    results = retrieve(question, collection, 3)
+    results = retrieve(question, collection, top_k=3)
 
     print(f"Question: {question}\n")
     for r in results:

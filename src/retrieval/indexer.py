@@ -4,8 +4,10 @@ from embedder import embed_batch
 import chromadb
 import pandas as pd
 
-DATA_PATH = "C:/Users/HP/Desktop/RAG/rag-moudawana/data/raw/chunks.json"
-CHROMA_PATH = "C:/Users/HP/Desktop/RAG/rag-moudawana/data/processed/chroma"
+import sys 
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from config import CHROMA_PATH, CHUNK_PATH, COLLECTION_NAME
 
 def load_chunks(path: str) -> list[dict]:
     with open(path, "r", encoding="utf-8") as f:
@@ -49,9 +51,9 @@ def index_chunks(chunks: list[dict], collection):
 if __name__ == "__main__":
     os.makedirs(CHROMA_PATH, exist_ok=True)
 
-    chunks = load_chunks(DATA_PATH)
+    chunks = load_chunks(CHUNK_PATH)
 
     client = chromadb.PersistentClient(path=CHROMA_PATH)
-    collection = client.get_or_create_collection(name="moudawana")
+    collection = client.get_or_create_collection(name=COLLECTION_NAME)
 
     index_chunks(chunks, collection)
