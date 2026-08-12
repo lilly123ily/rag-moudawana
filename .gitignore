@@ -2,7 +2,7 @@
 data/raw/chunks.json
 data/raw/chunks_inspection.xlsx
 data/processed/
-
+src/evaluation/eval_results.csv
 
 # Secrets / credentials - never commit
 token.txt
