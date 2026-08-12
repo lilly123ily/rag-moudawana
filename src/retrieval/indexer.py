@@ -15,10 +15,6 @@ def load_chunks(path: str) -> list[dict]:
 
 def build_document(chunk: dict) -> str:
     parts = [
-        #str(chunk.get("livre") or ""),
-        #str(chunk.get("titre") or ""),
-        #str(chunk.get("chapter") or ""),
-        #str(chunk.get("section") or ""),
         str(chunk.get("article") or ""),
         str(chunk.get("text") or ""),
     ]
