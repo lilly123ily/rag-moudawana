@@ -1,9 +1,12 @@
 import chromadb
-from embedder import embed_text 
-
 import sys 
 from pathlib import Path
+
 sys.path.append(str(Path(__file__).resolve().parent.parent))
+sys.path.append(str(Path(__file__).resolve().parent))
+
+
+from embedder import embed_text 
 from config import CHROMA_PATH, COLLECTION_NAME
 
 def get_collection(chroma_path: str = CHROMA_PATH, collection_name: str = COLLECTION_NAME) :

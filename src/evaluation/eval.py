@@ -48,5 +48,3 @@ for index, row in results_df.iterrows():
 total = hits + misses
 retrieval_at_5 = 100 * hits / total if total > 0 else 0
 print(f"Retrieval@5: {hits}/{total} ({retrieval_at_5:.1f}%)")
-
-print(f"Retrieval@5: {hits}/{total} ({retrieval_at_5:.1f}%)")
