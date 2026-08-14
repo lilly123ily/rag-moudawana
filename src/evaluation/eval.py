@@ -1,25 +1,23 @@
 import pandas as pd
-import ast
+import sys 
+from pathlib import Path
 
-import chromadb
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-import sys
-sys.path.append("../retrieval")
-from retriever import get_collection, retrieve
+from config import CHROMA_PATH, COLLECTION_NAME
+from retrieval.retriever import get_collection, retrieve
 
-CHROMA_PATH = "C:/Users/HP/Desktop/RAG/rag-moudawana/data/processed/chroma"
-COLLECTION_NAME = "moudawana"
-
-eval_data = "eval_set.csv"
+EVAL_SET = Path(__file__).parent /  "eval_set.csv"
+EVAL_RESULT = Path(__file__).parent / "eval_results.csv"
 
 collection = get_collection()
-eval_df = pd.read_csv(eval_data)
+eval_df = pd.read_csv(EVAL_SET)
 
 results = []
 for index, row in eval_df.iterrows():
     question = row['question']
     expected = row['expected_articles']
-    retrieved = retrieve(question, collection, 5)
+    retrieved = retrieve(question, collection, top_k=5)
     retrieved_articles = [r['metadata']['article'] for r in retrieved]
     results.append(
         {
@@ -30,7 +28,7 @@ for index, row in eval_df.iterrows():
     )
 
 results_df = pd.DataFrame(results)
-results_df.to_csv("eval_results.csv", index=False)
+results_df.to_csv(EVAL_RESULT, index=False)
 
 hits = 0
 misses = 0
@@ -39,8 +37,8 @@ for index, row in results_df.iterrows():
     if row['expected'] == 'NONE':
         continue
 
-    retrieved = row['retrieved']  # already a list, no ast needed
-    expected_articles = [a.strip() for a in row['expected'].split(',')]
+    retrieved = row['retrieved'] 
+    expected_articles = [a.strip() for a in str(row['expected']).split(',')]
 
     if any(article in retrieved for article in expected_articles):
         hits += 1
@@ -48,6 +46,7 @@ for index, row in results_df.iterrows():
         misses += 1
         
 total = hits + misses
-retrieval_at_5 = 100 * hits / total
+retrieval_at_5 = 100 * hits / total if total > 0 else 0
 print(f"Retrieval@5: {hits}/{total} ({retrieval_at_5:.1f}%)")
 
+print(f"Retrieval@5: {hits}/{total} ({retrieval_at_5:.1f}%)")
